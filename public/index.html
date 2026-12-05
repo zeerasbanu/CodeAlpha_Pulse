@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Pulse</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/header-footer.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="Pulse home"><span class="brand-mark" aria-hidden="true"><i class="icon icon-pulse"></i></span>Pulse</a>
+      <form id="top-search" class="top-search" role="search" aria-label="Search the network" hidden>
+        <button class="text-button" type="submit" aria-label="Search">
+          <i class="icon icon-search" aria-hidden="true"></i>
+        </button>
+        <label for="top-search-input" class="visually-hidden">Search the network</label>
+        <input id="top-search-input" type="search" placeholder="Search people or roles">
+      </form>
+      <nav id="header-nav" class="navigation" aria-label="Main navigation" hidden>
+        <button id="all" type="button" aria-pressed="true"><i class="icon icon-home" aria-hidden="true"></i>Feed</button>
+        <button id="people-link" type="button" aria-pressed="false"><i class="icon icon-people" aria-hidden="true"></i>Network</button>
+        <button id="new-post" type="button"><i class="icon icon-plus" aria-hidden="true"></i>New post</button>
+      </nav>
+      <div id="guest-actions" class="account-actions">
+        <button class="quiet" type="button" data-auth-tab="sign-in-tab">
+          <i class="icon icon-sign-in" aria-hidden="true"></i>Sign in
+        </button>
+        <button type="button" data-auth-tab="create-account-tab">
+          <i class="icon icon-add-user" aria-hidden="true"></i>Create account
+        </button>
+      </div>
+      <div class="account-actions" id="account-actions" hidden>
+        <details id="account-menu" class="account-menu">
+          <summary id="account-menu-toggle" aria-label="Account menu">
+            <span id="header-avatar" class="avatar" aria-hidden="true"></span>
+            <span id="header-name"></span>
+            <i class="icon icon-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="account-dropdown">
+            <p id="menu-username" class="muted"></p>
+            <button id="handle" type="button"><i class="icon icon-user" aria-hidden="true"></i>My profile</button>
+            <button id="logout" type="button"><i class="icon icon-sign-out" aria-hidden="true"></i>Sign out</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p id="notice" role="status" hidden></p>
+
+    <section id="welcome" class="welcome panel" hidden>
+      <div class="welcome-content">
+        <h1 id="auth-title">Welcome back</h1>
+        <p id="auth-description" class="muted">Sign in to follow people and share your work, ideas, and updates.</p>
+        <form id="auth-form">
+          <label id="name-field" hidden>Display name
+            <input name="name" maxlength="50" autocomplete="name" disabled>
+          </label>
+          <label>Username
+            <input name="username" maxlength="64" autocomplete="username" spellcheck="false" autocapitalize="none" required>
+          </label>
+          <div class="password-field">
+            <label for="auth-password">Password</label>
+            <div class="password-row">
+              <input id="auth-password" name="password" type="password" maxlength="128"
+                autocomplete="current-password" aria-describedby="password-hint" required>
+              <button id="password-toggle" class="text-button" type="button" aria-controls="auth-password">Show</button>
+            </div>
+            <p id="password-hint" class="muted" hidden>Use at least 8 characters.</p>
+          </div>
+          <p id="auth-error" class="form-error" role="status" hidden></p>
+          <button id="auth-submit">Sign in</button>
+        </form>
+        <div class="auth-switch">
+          <span id="auth-switch-text">New to Pulse?</span>
+          <button type="button" id="create-account-tab" class="text-button">Create an account</button>
+          <button type="button" id="sign-in-tab" class="text-button" hidden>Sign in</button>
+        </div>
+      </div>
+      <figure class="welcome-photo">
+        <figcaption>
+          <span class="welcome-photo-avatar" aria-hidden="true">KS</span>
+          <div>
+            <strong>Kavishan Siva</strong>
+            <p>The courtyard after the evening rain.</p>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div id="community" class="layout" hidden>
+      <aside class="rail" aria-label="Account">
+        <section class="panel account-card" aria-label="Your account">
+          <div class="account-cover"></div>
+          <div class="account-info">
+            <span id="profile-avatar" class="avatar" aria-hidden="true"></span>
+            <h2 id="account-name"></h2>
+            <p id="account-username" class="muted"></p>
+            <p id="account-headline" class="account-headline" hidden></p>
+            <div class="account-stats">
+              <span><strong id="account-followers">0</strong> Followers</span>
+              <span><strong id="account-following">0</strong> Following</span>
+              <span><strong id="account-posts">0</strong> Posts</span>
+            </div>
+            <button id="profile-card-link" class="quiet" type="button">View profile</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="timeline" aria-labelledby="feed-title">
+        <div class="feed-header">
+          <h1 id="feed-title" tabindex="-1">Feed</h1>
+          <div id="feed-filters" class="feed-filters" role="group" aria-label="Feed filters">
+            <button type="button" id="latest" aria-pressed="true">Latest</button>
+            <button type="button" id="following" aria-pressed="false">Following</button>
+          </div>
+        </div>
+        <form id="compose" class="panel composer">
+          <div class="composer-input">
+            <span id="composer-avatar" class="avatar" aria-hidden="true"></span>
+            <label class="visually-hidden" for="post-body">New post</label>
+            <textarea id="post-body" name="body" maxlength="500" rows="2" placeholder="Share a project, milestone, or idea…"></textarea>
+          </div>
+          <figure id="preview" class="preview" hidden>
+            <img id="preview-image" alt="Selected photo">
+            <button id="remove-photo" type="button" class="quiet">Remove photo</button>
+          </figure>
+          <div class="composer-actions">
+            <label class="photo-control">
+              <i class="icon icon-photo" aria-hidden="true"></i> Add photo
+              <input type="file" name="photo" accept="image/png,image/jpeg" aria-label="Add photo" aria-describedby="photo-format">
+            </label>
+            <p id="photo-format" class="visually-hidden">JPEG or PNG, up to 2 MB.</p>
+            <button type="submit" id="publish">Post</button>
+          </div>
+        </form>
+
+        <section id="profile-view" class="panel" hidden></section>
+        <div id="feed"></div>
+      </section>
+
+      <aside class="sidebar" aria-label="People to connect with">
+        <section id="people" class="panel" aria-labelledby="people-title">
+          <h2 id="people-title">Suggested connections</h2>
+          <label id="member-search-field" class="people-search" hidden>
+            <i class="icon icon-search" aria-hidden="true"></i>
+            <span class="visually-hidden">Search people</span>
+            <input type="search" id="member-search" placeholder="Search by name, role, or location">
+          </label>
+          <p id="network-results" class="muted" role="status" hidden></p>
+          <div id="members"></div>
+          <button id="people-card-link" class="text-button" type="button">View network</button>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="/">Pulse</a>
+      <nav class="footer-links" aria-label="Footer">
+        <button type="button" class="text-button" data-dialog="about-dialog">About</button>
+        <button type="button" class="text-button" data-dialog="help-dialog">Help center</button>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="about-dialog" class="information-dialog" aria-labelledby="about-title">
+    <h2 id="about-title">About Pulse</h2>
+    <p>Pulse is a place to share photos and updates, follow people, and keep up with their posts.</p>
+    <p>Use Latest to see recent posts or Following to see posts from the people you follow.</p>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+
+  <dialog id="help-dialog" class="information-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">Help center</h2>
+    <details>
+      <summary>How do I share a photo?</summary>
+      <p>Choose New post, then Add photo. Select a JPEG or PNG up to 2 MB. A caption is optional.</p>
+    </details>
+    <details>
+      <summary>How do I edit my profile?</summary>
+      <p>Open the account menu and choose My profile, then Edit profile. You can update your name, bio, or photo.</p>
+    </details>
+    <details>
+      <summary>Where do I sign out?</summary>
+      <p>Open the account menu using your profile photo, then choose Sign out.</p>
+    </details>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <h2 id="profile-title">Edit profile</h2>
+    <form id="profile-form">
+      <div class="avatar-editor">
+        <span id="avatar-preview" class="avatar" aria-hidden="true"></span>
+        <div>
+          <label class="photo-control"><i class="icon icon-photo" aria-hidden="true"></i> Profile photo
+            <input type="file" name="photo" accept="image/png,image/jpeg" aria-label="Profile photo">
+          </label>
+          <button id="remove-avatar" type="button" class="quiet" hidden>Remove</button>
+          <p class="muted">JPEG or PNG, up to 2 MB</p>
+        </div>
+      </div>
+      <label>Display name<input name="name" maxlength="50" required></label>
+      <label>Headline<input name="headline" maxlength="90" placeholder="e.g. IT undergraduate"></label>
+      <label>Location<input name="location" maxlength="80" placeholder="e.g. Ampara, Sri Lanka"></label>
+      <label>Bio<textarea name="bio" maxlength="180" rows="3"></textarea></label>
+      <p class="form-error" id="profile-error" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-profile" type="button" class="quiet">Cancel</button>
+        <button type="submit">Save profile</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

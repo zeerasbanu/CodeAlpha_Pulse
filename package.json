@@ -1,0 +1,17 @@
+{
+  "name": "codealpha-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pulse, a mini social media platform for CodeAlpha.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0"
+  }
+}
